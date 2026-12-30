@@ -1,4 +1,4 @@
-// ZepaLang for VS Code — full language support for Zepa (.zp) v2.13+.
+// ZepaLang for VS Code — full language support for Zepa (.zp) v2.14+.
 // Primary: `zepa lsp` (diagnostics, completion, signature help, hover,
 // definition, references, highlight, rename, symbols, code actions,
 // formatting). Fallback providers keep the editor usable without the

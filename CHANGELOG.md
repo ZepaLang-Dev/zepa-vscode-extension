@@ -1,12 +1,12 @@
-## 0.3.1
+# Changelog
+
+## 0.3.1 — Unreleased (pending Marketplace publish, as of 2026-12-31)
 
 - Install Zepa v2.14.0+ (Linux + Windows binaries; macOS pending).
 - Docs links fixed to https://zepalang-dev.github.io/Zepa-Docs/
 - Removed B4-certified claim: partial B4 (Linux + Windows) only.
 - Grammar: `http_serve` / `http_serve_options` highlighting (runtime on master for v2.15, not in v2.14.0).
 - New commands: Zepa: Packages Outdated (`zepa pkg outdated`), Zepa: Package Doctor (`zepa pkg doctor`).
-
-# Changelog
 
 ## [0.3.0] - 2026-12-27
 

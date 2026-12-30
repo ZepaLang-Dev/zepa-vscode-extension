@@ -4,6 +4,9 @@ Full language support for the [Zepa programming language](https://zepalang-dev.g
 (`.zp`, v2.14+) in Visual Studio Code — like other languages, everything
 usable in the current Zepa version is wired up.
 
+Status: Marketplace (`ArkarYan.zaplang-support`) is at 0.3.0; repo
+main is 0.3.1, pending Marketplace publish. Requires Zepa v2.14+.
+
 ```zepa
 fn greet(name):
     return "Hello, " + name + "!"
@@ -36,7 +39,7 @@ for person in people:
   with a `$zepa` problem matcher
 - **Problems panel** — `zepa check --json` diagnostics (command or on save)
 - **Status bar** — Zepa version + LSP state, click for Doctor
-- **35 commands** (below), editor title/context menus, keybindings
+- **37 commands** (below), editor title/context menus, keybindings
   (`Ctrl+F5` run, `Ctrl+Shift+B` check), bracket matching, auto-indent,
   folding regions (`# region` … `# endregion`)
 
@@ -48,7 +51,7 @@ LSP and run/check/test/build/package commands need the `zepa` binary.
 Install Zepa v2.14.0+ and put `zepa` on your PATH, or set `zepa.path`:
 
 - Releases: <https://github.com/hidecard/zepa/releases/tag/v2.14.0>
-  (Linux x86_64, macOS ARM64, Windows x86_64)
+  (Linux + Windows binaries; macOS pending)
 - Source: <https://github.com/hidecard/zepa>
 
 ```sh
@@ -62,7 +65,7 @@ zepa --version
 | Run | Run Current File, Run in Terminal, Dev Server |
 | Quality | Check Workspace/File, Format, Lint Workspace/File, Doctor, Restart Language Server, Async Check, Conformance, Bootstrap Status |
 | Test/Build | Test Workspace, Run One Test, Build Workspace |
-| Packages | Search, Info, Add, Remove, Install, Update, Lock, Clean, Publish (Dry Run) |
+| Packages | Search, Info, Add, Remove, Install, Update, Outdated, Package Doctor, Lock, Clean, Publish (Dry Run) |
 | Project | New Project (hello/cli/api/library), Init Project |
 | Web/DB | Web Check, Web Routes, DB Check, DB Plan, DB Inspect |
 | Help | Show Version, Open Documentation, Open Releases |
