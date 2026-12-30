@@ -1,8 +1,8 @@
 {
   "name": "zaplang-support",
   "displayName": "ZepaLang for VS Code",
-  "description": "Syntax highlighting, snippets, LSP diagnostics, completion, hover, formatting, and run/check commands for the Zepa programming language (.zp) — a simple AI-native language for AI-agent and backend applications.",
-  "version": "0.1.1",
+  "description": "Full language support for the Zepa programming language (.zp) v2.14+: LSP diagnostics, completion, hover, definition, references, rename, symbols, code actions, formatting, snippets, CodeLens, tasks, test explorer, and run/check/test/lint/build/package/web/db commands.",
+  "version": "0.3.1",
   "publisher": "ArkarYan",
   "license": "MIT",
   "icon": "images/icon.png",
@@ -10,7 +10,7 @@
     "color": "#0d1020",
     "theme": "dark"
   },
-  "homepage": "https://zepalang-dev.github.io/Zepa-Docs/site/index.html",
+  "homepage": "https://zepalang-dev.github.io/Zepa-Docs/",
   "repository": {
     "type": "git",
     "url": "https://github.com/ZepaLang-Dev/zepa-vscode-extension"
@@ -25,7 +25,9 @@
     "Programming Languages",
     "Linters",
     "Formatters",
-    "Snippets"
+    "Snippets",
+    "Testing",
+    "Debuggers"
   ],
   "keywords": [
     "zepa",
@@ -51,13 +53,27 @@
         "title": "Zepa: Run Current File"
       },
       {
+        "command": "zepa.runInTerminal",
+        "icon": "$(terminal)",
+        "title": "Zepa: Run Current File in Terminal"
+      },
+      {
         "command": "zepa.checkWorkspace",
         "icon": "$(check)",
         "title": "Zepa: Check Workspace"
       },
       {
+        "command": "zepa.checkFile",
+        "icon": "$(check)",
+        "title": "Zepa: Check Current File"
+      },
+      {
         "command": "zepa.fmtFile",
         "title": "Zepa: Format Current File"
+      },
+      {
+        "command": "zepa.lintFile",
+        "title": "Zepa: Lint Current File"
       },
       {
         "command": "zepa.doctor",
@@ -67,18 +83,145 @@
         "command": "zepa.restartLsp",
         "icon": "$(refresh)",
         "title": "Zepa: Restart Language Server"
+      },
+      {
+        "command": "zepa.testWorkspace",
+        "icon": "$(beaker)",
+        "title": "Zepa: Test Workspace"
+      },
+      {
+        "command": "zepa.testOne",
+        "icon": "$(beaker)",
+        "title": "Zepa: Run One Test"
+      },
+      {
+        "command": "zepa.lintWorkspace",
+        "icon": "$(warning)",
+        "title": "Zepa: Lint Workspace"
+      },
+      {
+        "command": "zepa.buildWorkspace",
+        "icon": "$(package)",
+        "title": "Zepa: Build Workspace"
+      },
+      {
+        "command": "zepa.newProject",
+        "icon": "$(new-folder)",
+        "title": "Zepa: New Project"
+      },
+      {
+        "command": "zepa.initProject",
+        "title": "Zepa: Init Project"
+      },
+      {
+        "command": "zepa.searchPackages",
+        "icon": "$(search)",
+        "title": "Zepa: Search Packages"
+      },
+      {
+        "command": "zepa.packageInfo",
+        "title": "Zepa: Package Info"
+      },
+      {
+        "command": "zepa.addPackage",
+        "icon": "$(add)",
+        "title": "Zepa: Add Package"
+      },
+      {
+        "command": "zepa.removePackage",
+        "icon": "$(remove)",
+        "title": "Zepa: Remove Package"
+      },
+      {
+        "command": "zepa.installDeps",
+        "title": "Zepa: Install Dependencies"
+      },
+      {
+        "command": "zepa.updateDeps",
+        "title": "Zepa: Update Dependencies"
+      },
+      {
+        "command": "zepa.lockDeps",
+        "title": "Zepa: Generate Lockfile"
+      },
+      {
+        "command": "zepa.cleanWorkspace",
+        "title": "Zepa: Clean Workspace"
+      },
+      {
+        "command": "zepa.publishDryRun",
+        "title": "Zepa: Publish (Dry Run)"
+      },
+      {
+        "command": "zepa.devServer",
+        "icon": "$(globe)",
+        "title": "Zepa: Dev Server"
+      },
+      {
+        "command": "zepa.webCheck",
+        "title": "Zepa: Web Check"
+      },
+      {
+        "command": "zepa.webRoutes",
+        "title": "Zepa: Web Routes"
+      },
+      {
+        "command": "zepa.dbCheck",
+        "title": "Zepa: DB Check"
+      },
+      {
+        "command": "zepa.dbPlan",
+        "title": "Zepa: DB Plan"
+      },
+      {
+        "command": "zepa.dbInspect",
+        "title": "Zepa: DB Inspect"
+      },
+      {
+        "command": "zepa.asyncCheck",
+        "title": "Zepa: Async Check"
+      },
+      {
+        "command": "zepa.conformance",
+        "title": "Zepa: Conformance Suite"
+      },
+      {
+        "command": "zepa.bootstrapStatus",
+        "title": "Zepa: Bootstrap Status"
+      },
+      {
+        "command": "zepa.showVersion",
+        "icon": "$(info)",
+        "title": "Zepa: Show Version"
+      },
+      {
+        "command": "zepa.openDocs",
+        "icon": "$(book)",
+        "title": "Zepa: Open Documentation"
+      },
+      {
+        "command": "zepa.openReleases",
+        "title": "Zepa: Open Releases / Install"
+      },
+      {
+        "command": "zepa.pkgOutdated",
+        "title": "Zepa: Packages Outdated"
+      },
+      {
+        "command": "zepa.pkgDoctor",
+        "title": "Zepa: Package Doctor"
       }
     ],
     "configuration": {
       "properties": {
         "zepa.check.onSave": {
           "default": false,
-          "description": "Run `zepa check --json` on save and surface failures in the Zepa output channel. Falls back to the legacy `zap.check.onSave` setting when unset.",
+          "description": "Run `zepa check --json` on save and show results in the Problems panel. Falls back to legacy `zap.check.onSave`.",
           "type": "boolean"
         },
         "zepa.lsp.enabled": {
           "default": true,
-          "description": "Start `zepa lsp` for diagnostics, completion, hover, and formatting. Falls back to the legacy `zap.lsp.enabled` setting when unset.",
+          "description": "Start `zepa lsp` for diagnostics, completion, signature help, hover, definition, references, rename, symbols, code actions and formatting. When off or the binary is missing, built-in fallback providers are used. Falls back to legacy `zap.lsp.enabled`.",
           "type": "boolean"
         },
         "zepa.path": {
@@ -95,6 +238,11 @@
             "verbose"
           ],
           "type": "string"
+        },
+        "zepa.codeLens.enabled": {
+          "default": true,
+          "description": "Show Run file / Run test CodeLens in .zp files.",
+          "type": "boolean"
         }
       },
       "title": "Zepa"
@@ -125,12 +273,40 @@
           "command": "zepa.runFile",
           "group": "zepa@1",
           "when": "editorLangId == zepa"
+        },
+        {
+          "command": "zepa.checkFile",
+          "group": "zepa@2",
+          "when": "editorLangId == zepa"
+        },
+        {
+          "command": "zepa.fmtFile",
+          "group": "zepa@3",
+          "when": "editorLangId == zepa"
         }
       ],
       "editor/title": [
         {
           "command": "zepa.runFile",
           "group": "navigation@1",
+          "when": "editorLangId == zepa"
+        },
+        {
+          "command": "zepa.testWorkspace",
+          "group": "navigation@2",
+          "when": "editorLangId == zepa"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "zepa.runFile",
+          "group": "zepa@1",
+          "when": "resourceLangId == zepa"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "zepa.testOne",
           "when": "editorLangId == zepa"
         }
       ]
@@ -139,6 +315,66 @@
       {
         "language": "zepa",
         "path": "./snippets/zepa.json"
+      }
+    ],
+    "configurationDefaults": {
+      "[zepa]": {
+        "editor.tabSize": 4,
+        "editor.insertSpaces": true,
+        "editor.wordBasedSuggestions": "off",
+        "editor.semanticHighlighting.enabled": true
+      }
+    },
+    "keybindings": [
+      {
+        "command": "zepa.runFile",
+        "key": "ctrl+f5",
+        "mac": "cmd+f5",
+        "when": "editorLangId == zepa"
+      },
+      {
+        "command": "zepa.checkFile",
+        "key": "ctrl+shift+b",
+        "mac": "cmd+shift+b",
+        "when": "editorLangId == zepa"
+      }
+    ],
+    "taskDefinitions": [
+      {
+        "type": "zepa",
+        "required": [
+          "task"
+        ],
+        "properties": {
+          "task": {
+            "type": "string",
+            "description": "Zepa task name (build/check/test/lint/run current file)"
+          }
+        }
+      }
+    ],
+    "problemMatchers": [
+      {
+        "name": "zepa",
+        "owner": "zepa",
+        "source": "zepa",
+        "fileLocation": [
+          "relative",
+          "${workspaceFolder}"
+        ],
+        "pattern": {
+          "regexp": "^(.+\\.zp):(\\d+):(\\d+):\\s*(error|warning)?:?\\s*(.*)$",
+          "file": 1,
+          "line": 2,
+          "column": 3,
+          "severity": 4,
+          "message": 5
+        }
+      }
+    ],
+    "breakpoints": [
+      {
+        "language": "zepa"
       }
     ]
   },

@@ -65,5 +65,161 @@
     ],
     "description": "Zepa while loop",
     "prefix": "while"
+  },
+  "Elif": {
+    "prefix": "elif",
+    "description": "Zepa if/elif/else",
+    "body": [
+      "if ${1:condition}:",
+      "    ${2:say \"yes\"}",
+      "elif ${3:other}:",
+      "    say \"maybe\"",
+      "else:",
+      "    ${0:say \"no\"}"
+    ]
+  },
+  "Async Function": {
+    "prefix": "afn",
+    "description": "Zepa async function",
+    "body": [
+      "async fn ${1:name}(${2:arg}):",
+      "    ${0:return arg}"
+    ]
+  },
+  "Import": {
+    "prefix": "import",
+    "description": "Import a Zepa package/module",
+    "body": [
+      "import \"${1:json}\""
+    ]
+  },
+  "Main": {
+    "prefix": "main",
+    "description": "Zepa main entry",
+    "body": [
+      "fn main():",
+      "    ${0:say \"Hello from Zepa\"}",
+      "",
+      "main()"
+    ]
+  },
+  "Test": {
+    "prefix": "test",
+    "description": "Zepa test function",
+    "body": [
+      "fn test_${1:name}():",
+      "    assert(${2:true}, \"${3:works}\")"
+    ]
+  },
+  "Match-like If": {
+    "prefix": "let",
+    "description": "Zepa let binding",
+    "body": [
+      "let ${1:name} = ${0:value}"
+    ]
+  },
+  "Trait": {
+    "prefix": "trait",
+    "description": "Zepa trait",
+    "body": [
+      "trait ${1:Name}:",
+      "    fn ${2:method}(self):",
+      "        ${0:return self}"
+    ]
+  },
+  "Interface": {
+    "prefix": "interface",
+    "description": "Zepa interface",
+    "body": [
+      "interface ${1:Name}:",
+      "    fn ${2:method}(self):",
+      "        ${0:return self}"
+    ]
+  },
+  "Module": {
+    "prefix": "module",
+    "description": "Zepa module",
+    "body": [
+      "module ${1:name}:",
+      "    ${0:say \"module\"}"
+    ]
+  },
+  "Generic Function": {
+    "prefix": "gfn",
+    "description": "Zepa generic function",
+    "body": [
+      "fn ${1:name}<${2:T}>(${3:value}: ${2:T}):",
+      "    ${0:return value}"
+    ]
+  },
+  "Typed Function": {
+    "prefix": "tfn",
+    "description": "Zepa typed function",
+    "body": [
+      "fn ${1:name}(${2:arg}: ${3:int}) -> ${4:int}:",
+      "    ${0:return arg}"
+    ]
+  },
+  "SQLite Query": {
+    "prefix": "sqlite",
+    "description": "SQLite open/query/close",
+    "body": [
+      "let db = db_open(\"${1:app.db}\")",
+      "let rows = db_query(db, \"${2:SELECT 1}\", [])",
+      "say rows",
+      "db_close(db)"
+    ]
+  },
+  "HTTP JSON": {
+    "prefix": "httpjson",
+    "description": "HTTP GET + JSON",
+    "body": [
+      "let body = http_get(\"${1:https://example.com}\")",
+      "let data = from_json(body)",
+      "say data"
+    ]
+  },
+  "JSON Encode": {
+    "prefix": "json",
+    "description": "Encode/decode JSON",
+    "body": [
+      "let text = json(${1:value})",
+      "let data = from_json(text)",
+      "say data"
+    ]
+  },
+  "Read File": {
+    "prefix": "readfile",
+    "description": "Read text file",
+    "body": [
+      "let text = read_text(\"${1:file.txt}\")",
+      "say text"
+    ]
+  },
+  "Env": {
+    "prefix": "env",
+    "description": "Read environment variable",
+    "body": [
+      "let value = env_get(\"${1:NAME}\", \"${2:fallback}\")",
+      "say value"
+    ]
+  },
+  "Async Await": {
+    "prefix": "await",
+    "description": "Await a task",
+    "body": [
+      "let task = spawn(${1:work}())",
+      "let result = await task",
+      "say result"
+    ]
+  },
+  "List Comprehension-like For": {
+    "prefix": "forin",
+    "description": "For-in with append",
+    "body": [
+      "let out = []",
+      "for ${1:item} in ${2:items}:",
+      "    append(out, ${0:item})"
+    ]
   }
 }

@@ -8,7 +8,7 @@ const pkg = JSON.parse(fs.readFileSync(path.join(root, "package.json"), "utf8"))
 assert.strictEqual(pkg.name, "zaplang-support");
 assert.strictEqual(pkg.publisher, "ArkarYan");
 assert.strictEqual(pkg.displayName, "ZepaLang for VS Code");
-assert.strictEqual(pkg.version, "0.1.1");
+assert.strictEqual(pkg.version, "0.3.1");
 assert.ok(pkg.description.includes("Zepa programming language (.zp)"));
 assert.strictEqual(pkg.contributes.languages[0].id, "zepa");
 assert.ok(pkg.contributes.languages[0].extensions.includes(".zp"));
@@ -23,7 +23,7 @@ for (const rel of [
   if (rel.endsWith(".json")) JSON.parse(fs.readFileSync(p, "utf8"));
 }
 const cmds = pkg.contributes.commands.map((c) => c.command);
-for (const c of ["zepa.runFile", "zepa.checkWorkspace", "zepa.fmtFile", "zepa.doctor", "zepa.restartLsp"]) {
+for (const c of ["zepa.runFile","zepa.checkWorkspace","zepa.fmtFile","zepa.doctor","zepa.restartLsp","zepa.buildWorkspace","zepa.addPackage","zepa.devServer","zepa.dbPlan","zepa.openDocs"]) {
   assert.ok(cmds.includes(c), `missing command ${c}`);
 }
 for (const cmd of pkg.contributes.commands) {
@@ -40,3 +40,14 @@ assert.strictEqual(grammar.name, "Zepa");
 const snippets = JSON.parse(fs.readFileSync(path.join(root, "snippets/zepa.json"), "utf8"));
 assert.ok(!JSON.stringify(snippets).includes("say("), "say is a statement keyword, not a builtin");
 console.log("manifest ok:", cmds.length, "commands,", pkg.displayName, pkg.version);
+
+assert.ok(cmds.length >= 35, "full command set");
+assert.ok(pkg.contributes.problemMatchers?.[0]?.name === "zepa");
+assert.ok(pkg.contributes.taskDefinitions?.[0]?.type === "zepa");
+assert.ok(pkg.contributes.keybindings.length >= 2);
+const grammarText = JSON.stringify(grammar);
+for (const kw of ["trait","interface","db_open","sha256"]) assert.ok(grammarText.includes(kw), `grammar missing ${kw}`);
+assert.ok(Object.keys(snippets).length >= 26, "snippets expanded");
+const ext = fs.readFileSync(path.join(root, "src/extension.ts"), "utf8");
+for (const s of ["registerCompletionItemProvider","registerHoverProvider","registerDefinitionProvider","registerRenameProvider","registerDocumentSymbolProvider","registerFoldingRangeProvider","registerCodeLensProvider","createTestController","registerTaskProvider"])
+  assert.ok(ext.includes(s), `extension missing ${s}`);

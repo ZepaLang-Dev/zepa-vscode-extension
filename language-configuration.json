@@ -1,1 +1,83 @@
-{"autoClosingPairs":[{"close":")","open":"("},{"close":"]","open":"["},{"close":"}","open":"{"},{"close":"\"","notIn":["string"],"open":"\""}],"brackets":[["(",")"],["[","]"],["{","}"]],"comments":{"lineComment":"#"},"indentationRules":{"decreaseIndentPattern":"^\\s*(else|except)\\b.*:\\s*$","increaseIndentPattern":"^\\s*(fn|if|else|for|while|try|except|class)\\b.*:\\s*$"},"surroundingPairs":[["(",")"],["[","]"],["{","}"],["\"","\""]],"wordPattern":"[A-Za-z_][A-Za-z0-9_]*"}
+{
+  "comments": {
+    "lineComment": "#"
+  },
+  "brackets": [
+    [
+      "(",
+      ")"
+    ],
+    [
+      "[",
+      "]"
+    ],
+    [
+      "{",
+      "}"
+    ]
+  ],
+  "autoClosingPairs": [
+    {
+      "open": "(",
+      "close": ")"
+    },
+    {
+      "open": "[",
+      "close": "]"
+    },
+    {
+      "open": "{",
+      "close": "}"
+    },
+    {
+      "open": "\"",
+      "close": "\"",
+      "notIn": [
+        "string"
+      ]
+    }
+  ],
+  "surroundingPairs": [
+    [
+      "(",
+      ")"
+    ],
+    [
+      "[",
+      "]"
+    ],
+    [
+      "{",
+      "}"
+    ],
+    [
+      "\"",
+      "\""
+    ]
+  ],
+  "wordPattern": "[A-Za-z_][A-Za-z0-9_]*",
+  "indentationRules": {
+    "increaseIndentPattern": "^\\s*(fn|async fn|if|else|elif|for|while|try|except|catch|class|trait|interface|module)\\b.*:\\s*(#.*)?$",
+    "decreaseIndentPattern": "^\\s*(else|elif|except|catch)\\b.*:\\s*$"
+  },
+  "folding": {
+    "markers": {
+      "start": "^\\s*#\\s*region\\b",
+      "end": "^\\s*#\\s*endregion\\b"
+    }
+  },
+  "onEnterRules": [
+    {
+      "beforeText": "^\\s*(fn|async fn|if|else|elif|for|while|try|except|catch|class|trait|interface|module)\\b.*:\\s*$",
+      "action": {
+        "indent": "indent"
+      }
+    },
+    {
+      "beforeText": "^\\s*(return|break|continue|raise)\\b.*$",
+      "action": {
+        "indent": "outdent"
+      }
+    }
+  ]
+}

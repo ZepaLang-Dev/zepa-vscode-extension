@@ -4,12 +4,16 @@
     "zp"
   ],
   "name": "Zepa",
+  "scopeName": "source.zepa",
   "patterns": [
     {
       "include": "#comments"
     },
     {
       "include": "#strings"
+    },
+    {
+      "include": "#annotations"
     },
     {
       "include": "#keywords"
@@ -22,6 +26,9 @@
     },
     {
       "include": "#types"
+    },
+    {
+      "include": "#operators"
     }
   ],
   "repository": {
@@ -30,34 +37,6 @@
         {
           "match": "#.*$",
           "name": "comment.line.number-sign.zepa"
-        }
-      ]
-    },
-    "functions": {
-      "patterns": [
-        {
-          "match": "(?<=fn\\s)[A-Za-z_]\\w*",
-          "name": "entity.name.function.zepa"
-        },
-        {
-          "match": "\\b(len|json|from_json|read_text|write_text|assert|starts_with|ends_with|keys|sort|range|append|contains)\\b(?=\\s*\\()",
-          "name": "support.function.builtin.zepa"
-        }
-      ]
-    },
-    "keywords": {
-      "patterns": [
-        {
-          "match": "\\b(fn|let|say|return|if|else|for|in|while|break|continue|try|except|raise|class|import|export|and|or|not|true|false|none)\\b",
-          "name": "keyword.control.zepa"
-        }
-      ]
-    },
-    "numbers": {
-      "patterns": [
-        {
-          "match": "\\b[0-9]+(\\.[0-9]+)?\\b",
-          "name": "constant.numeric.zepa"
         }
       ]
     },
@@ -71,19 +50,110 @@
             {
               "match": "\\\\.",
               "name": "constant.character.escape.zepa"
+            },
+            {
+              "match": "\\{[A-Za-z_][A-Za-z0-9_.]*\\}",
+              "name": "variable.interpolation.zepa"
             }
           ]
+        }
+      ]
+    },
+    "annotations": {
+      "patterns": [
+        {
+          "match": "@[A-Za-z_][A-Za-z0-9_]*",
+          "name": "entity.name.decorator.zepa"
+        }
+      ]
+    },
+    "keywords": {
+      "patterns": [
+        {
+          "match": "\\b(fn|async|await|return|yield|raise)\\b",
+          "name": "keyword.control.flow.zepa"
+        },
+        {
+          "match": "\\b(if|elif|else|for|in|while|break|continue|try|except|catch)\\b",
+          "name": "keyword.control.zepa"
+        },
+        {
+          "match": "\\b(let|class|trait|interface|module|with|implements|use|public|import|export)\\b",
+          "name": "keyword.declaration.zepa"
+        },
+        {
+          "match": "\\b(say)\\b",
+          "name": "keyword.control.say.zepa"
+        },
+        {
+          "match": "\\b(and|or|not)\\b",
+          "name": "keyword.operator.logical.zepa"
+        },
+        {
+          "match": "\\b(true|false|none)\\b",
+          "name": "constant.language.zepa"
+        },
+        {
+          "match": "\\b(self)\\b",
+          "name": "variable.language.self.zepa"
+        }
+      ]
+    },
+    "numbers": {
+      "patterns": [
+        {
+          "match": "\\b0x[0-9A-Fa-f_]+\\b",
+          "name": "constant.numeric.hex.zepa"
+        },
+        {
+          "match": "\\b[0-9][0-9_]*(\\.[0-9_]+)?([eE][+-]?[0-9]+)?\\b",
+          "name": "constant.numeric.zepa"
+        }
+      ]
+    },
+    "functions": {
+      "patterns": [
+        {
+          "match": "(?<=(?:async\\s+)?fn\\s)[A-Za-z_]\\w*",
+          "name": "entity.name.function.zepa"
+        },
+        {
+          "match": "(?<=(?:class|trait|interface|module)\\s)[A-Za-z_]\\w*",
+          "name": "entity.name.type.zepa"
+        },
+        {
+          "match": "\\b(len|str|type|memory_stats|assert|lower|trim|split|join|contains|replace|starts_with|ends_with|char_at|substring|codepoints|abs|min|max|pow|sqrt|sum|range|keys|entries|enumerate|count|reverse|sort|append|read_text|write_text|read_lines|write_lines|file_metadata|atomic_write|json|from_json|from_json_typed|path_join|basename|dirname|now|sleep|utc_now|duration_parts|duration_between|spawn|task_join|task_is_ready|task_cancel|task_join_timeout|async_capabilities|log_record|log_json|env|has_env|env_get|config_dir|config_path|stdin_read_line|stdin_read_exact|stdout_write|stdout_flush|url_parse|url_encode|url_decode|http_get|http_request|http_serve|http_serve_options|http_serve_once|web_serve|web_static|web_static_spa|web_validate_request|process_run|db_open|db_exec|db_query|db_close|sha256|hmac_sha256|hmac_sha256_base64url|base64url_encode|base64url_decode|constant_time_equals)\\b(?=\\s*\\()",
+          "name": "support.function.builtin.zepa"
+        },
+        {
+          "match": "\\b[A-Za-z_]\\w*(?=\\s*\\()",
+          "name": "entity.name.function.call.zepa"
+        },
+        {
+          "match": "(?<=\\.)[A-Za-z_]\\w*",
+          "name": "variable.other.property.zepa"
         }
       ]
     },
     "types": {
       "patterns": [
         {
-          "match": "\\b(int|float|bool|str|list|map|option|result)\\b",
+          "match": "\\b(int|float|bool|str|text|number|list|map|option|result|any)\\b",
           "name": "support.type.zepa"
+        },
+        {
+          "match": "\\b[A-Z][A-Za-z0-9_]*\\b",
+          "name": "entity.name.type.zepa"
+        }
+      ]
+    },
+    "operators": {
+      "patterns": [
+        {
+          "match": "(==|!=|<=|>=|\\+=|-=|\\*=|/=|=>|->)",
+          "name": "keyword.operator.zepa"
         }
       ]
     }
-  },
-  "scopeName": "source.zepa"
+  }
 }
